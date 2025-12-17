@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Nilai Siswa</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a237e 0%, #311b92 100%);
+            color: #333;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .stats-summary {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+            gap: 20px;
+        }
+        
+        .stat-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            flex: 1;
+            min-width: 250px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .stat-card h3 {
+            color: #311b92;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .stat-card h3 i {
+            color: #6200ea;
+        }
+        
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #311b92;
+        }
+        
+        .stat-desc {
+            color: #666;
+            margin-top: 10px;
+            font-size: 0.95rem;
+        }
+        
+        .table-container {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            margin-bottom: 30px;
+            overflow-x: auto;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        thead {
+            background: linear-gradient(to right, #311b92, #4527a0);
+            color: white;
+        }
+        
+        th {
+            padding: 20px 15px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+        
+        tbody tr {
+            border-bottom: 1px solid #eee;
+            transition: background-color 0.2s;
+        }
+        
+        tbody tr:hover {
+            background-color: #f5f5f5;
+        }
+        
+        td {
+            padding: 18px 15px;
+        }
+        
+        .rank {
+            font-weight: 700;
+            text-align: center;
+            width: 80px;
+        }
+        
+        .rank-1 {
+            background-color: #fff8e1;
+            color: #ff8f00;
+        }
+        
+        .rank-2 {
+            background-color: #f3e5f5;
+            color: #7b1fa2;
+        }
+        
+        .rank-3 {
+            background-color: #e8f5e9;
+            color: #2e7d32;
+        }
+        
+        .name {
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .score {
+            text-align: center;
+            font-weight: 600;
+        }
+        
+        .percentage {
+            text-align: center;
+        }
+        
+        .percentage-bar {
+            height: 10px;
+            background-color: #e0e0e0;
+            border-radius: 5px;
+            margin-top: 8px;
+            overflow: hidden;
+        }
+        
+        .percentage-fill {
+            height: 100%;
+            background: linear-gradient(to right, #311b92, #6200ea);
+            border-radius: 5px;
+        }
+        
+        .legend {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: white;
+            font-size: 0.9rem;
+        }
+        
+        .legend-color {
+            width: 20px;
+            height: 20px;
+            border-radius: 4px;
+        }
+        
+        footer {
+            text-align: center;
+            color: rgba(255, 255, 255, 0.8);
+            padding: 20px;
+            font-size: 0.9rem;
+        }
+        
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .search-box {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .search-box input {
+            width: 100%;
+            padding: 15px;
+            border-radius: 10px;
+            border: none;
+            background: rgba(255, 255, 255, 0.9);
+            font-size: 1rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .filter-options {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+        
+        .filter-btn {
+            padding: 12px 20px;
+            background: white;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .filter-btn:hover {
+            background: #311b92;
+            color: white;
+        }
+        
+        @media (max-width: 768px) {
+            .stat-card {
+                min-width: 100%;
+            }
+            
+            th, td {
+                padding: 12px 8px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-chart-line"></i> Dashboard Nilai Siswa|XI-9 TKJ</h1>
+            <p class="subtitle">Analisis dan Statistik Nilai Ujian Siswa - Semester Gasal 2025</p>
+        </header>
+        
+        <div class="stats-summary">
+            <div class="stat-card">
+                <h3><i class="fas fa-trophy"></i> Nilai Tertinggi</h3>
+                <div class="stat-value">85.53%</div>
+                <p class="stat-desc">ASYIFA ELFRIDA • 1454 dari 1700</p>
+            </div>
+            
+            <div class="stat-card">
+                <h3><i class="fas fa-chart-bar"></i> Rata-rata Nilai</h3>
+                <div class="stat-value">80.62%</div>
+                <p class="stat-desc">Total rata-rata dari 20 siswa</p>
+            </div>
+            
+            <div class="stat-card">
+                <h3><i class="fas fa-users"></i> Jumlah Siswa</h3>
+                <div class="stat-value">20</div>
+                <p class="stat-desc">Siswa yang mengikuti ujian</p>
+            </div>
+        </div>
+        
+        <div class="controls">
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Cari nama siswa...">
+            </div>
+            <div class="filter-options">
+                <button class="filter-btn" id="sortHigh">Nilai Tertinggi</button>
+                <button class="filter-btn" id="sortLow">Nilai Terendah</button>
+                <button class="filter-btn" id="sortName">Urut Nama</button>
+            </div>
+        </div>
+        
+        <div class="table-container">
+            <table id="studentsTable">
+                <thead>
+                    <tr>
+                        <th style="width: 80px;">Peringkat</th>
+                        <th>Nama Siswa</th>
+                        <th style="width: 150px;">Total Nilai</th>
+                        <th style="width: 200px;">Persentase</th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody">
+                    <!-- Data akan dimasukkan melalui JavaScript -->
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="legend">
+            <div class="legend-item">
+                <div class="legend-color" style="background-color: #fff8e1;"></div>
+                <span>Peringkat 1</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background-color: #f3e5f5;"></div>
+                <span>Peringkat 2</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background-color: #e8f5e9;"></div>
+                <span>Peringkat 3</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background-color: white;"></div>
+                <span>Peringkat 4-20</span>
+            </div>
+        </div>
+        
+        <footer>
+            <p>© 2025 Dashboard Nilai Siswa | KELAS XI-9 TKJ | Dibuat oleh Alfredo Pratama</p>
+        </footer>
+    </div>
+
+    <script>
+        // Data siswa dari analisis sebelumnya
+        const students = [
+            { rank: 1, name: "ASYIFA ELFRIDA", totalScore: 1454, percentage: 85.53 },
+            { rank: 2, name: "ANGGRAINI NURUL AMALIA", totalScore: 1402, percentage: 82.47 },
+            { rank: 3, name: "AULIA RAHMADANI", totalScore: 1399, percentage: 82.29 },
+            { rank: 4, name: "AYSHYVA SANDRELLA", totalScore: 1387, percentage: 81.59 },
+            { rank: 5, name: "ANNISA ZAHRANI", totalScore: 1384, percentage: 81.41 },
+            { rank: 6, name: "BELA AMELIYA", totalScore: 1380, percentage: 81.18 },
+            { rank: 7, name: "AULIA ABEL PRATIWI", totalScore: 1379, percentage: 81.12 },
+            { rank: 8, name: "CHIKA MUTIA ASTRI", totalScore: 1378, percentage: 81.06 },
+            { rank: 9, name: "ANGGI OLIVIA SAFITRI", totalScore: 1376, percentage: 80.94 },
+            { rank: 10, name: "ALVINA EKAWIBAWANI", totalScore: 1369, percentage: 80.53 },
+            { rank: 11, name: "ALFREDO PRATAMA", totalScore: 1367, percentage: 80.41 },
+            { rank: 12, name: "ALENTIAN VIDYANATA", totalScore: 1365, percentage: 80.29 },
+            { rank: 13, name: "BELVA FEDIDA EKA CALLOLA", totalScore: 1365, percentage: 80.29 },
+            { rank: 14, name: "ANGGUN FEBRITA LUSTIA", totalScore: 1364, percentage: 80.24 },
+            { rank: 15, name: "BILKIS KEISA DUWI PANDRIYA", totalScore: 1364, percentage: 80.24 },
+            { rank: 16, name: "APRITHA ARUMDANI", totalScore: 1360, percentage: 80.00 },
+            { rank: 17, name: "ALIF HARUM AJI PAMUNGKAS", totalScore: 1353, percentage: 79.59 },
+            { rank: 18, name: "AHMAD ANDREAN PRATAMA", totalScore: 1350, percentage: 79.41 },
+            { rank: 19, name: "APRILIA KARTIKA SARI", totalScore: 1348, percentage: 79.29 },
+            { rank: 20, name: "ΑΝΚA JUAN LIANRI", totalScore: 1336, percentage: 78.59 }
+        ];
+
+        // Render tabel dengan data siswa
+        function renderTable(data) {
+            const tableBody = document.getElementById('tableBody');
+            tableBody.innerHTML = '';
+            
+            data.forEach(student => {
+                const row = document.createElement('tr');
+                
+                // Warna khusus untuk peringkat 1, 2, 3
+                let rankClass = '';
+                if (student.rank === 1) rankClass = 'rank-1';
+                else if (student.rank === 2) rankClass = 'rank-2';
+                else if (student.rank === 3) rankClass = 'rank-3';
+                
+                row.innerHTML = `
+                    <td class="rank ${rankClass}">${student.rank}</td>
+                    <td class="name">${student.name}</td>
+                    <td class="score">${student.totalScore} / 1700</td>
+                    <td class="percentage">
+                        <div>${student.percentage.toFixed(2)}%</div>
+                        <div class="percentage-bar">
+                            <div class="percentage-fill" style="width: ${student.percentage}%"></div>
+                        </div>
+                    </td>
+                `;
+                
+                tableBody.appendChild(row);
+            });
+        }
+
+        // Fungsi pencarian
+        function searchStudents() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const filteredStudents = students.filter(student => 
+                student.name.toLowerCase().includes(searchTerm)
+            );
+            renderTable(filteredStudents);
+        }
+
+        // Fungsi pengurutan
+        document.getElementById('sortHigh').addEventListener('click', () => {
+            const sorted = [...students].sort((a, b) => b.percentage - a.percentage);
+            renderTable(sorted);
+        });
+
+        document.getElementById('sortLow').addEventListener('click', () => {
+            const sorted = [...students].sort((a, b) => a.percentage - b.percentage);
+            renderTable(sorted);
+        });
+
+        document.getElementById('sortName').addEventListener('click', () => {
+            const sorted = [...students].sort((a, b) => a.name.localeCompare(b.name));
+            renderTable(sorted);
+        });
+
+        // Event listener untuk pencarian
+        document.getElementById('searchInput').addEventListener('input', searchStudents);
+
+        // Render tabel saat halaman dimuat
+        document.addEventListener('DOMContentLoaded', () => {
+            renderTable(students);
+        });
+    </script>
+</body>
+</html>
